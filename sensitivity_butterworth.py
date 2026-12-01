@@ -329,7 +329,7 @@ if __name__ == "__main__":
                                            min_span, min_tg, max_tg, weighting, peak_index,
                                            plot_orientation='', output_style='advanced')
         
-            tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume = rfr_out
+            tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume, temp, tg_kde = rfr_out
             tgs.append(tg[0])
             glassy_ctes.append(glassy_cte*1e6)
             rubbery_ctes.append(rubbery_cte*1e6)

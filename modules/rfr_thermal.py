@@ -722,7 +722,8 @@ def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, 
         if output_style == 'advanced':
             return (tg, glassy_cte, rubbery_cte,
                     glassy_bounds, glassy_volume,
-                    rubbery_bounds, rubbery_volume)
+                    rubbery_bounds, rubbery_volume,
+                    temp, tg_kde)
         else:
             fig = None # set fig variable as a None return
             return tg, glassy_cte, rubbery_cte, fig
@@ -1030,6 +1031,9 @@ def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, 
 
     fig.tight_layout()
     if output_style == 'advanced':
-        return (tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume)
+        return (tg, glassy_cte, rubbery_cte,
+                glassy_bounds, glassy_volume,
+                rubbery_bounds, rubbery_volume,
+                temp, tg_kde)
     else:
         return tg, glassy_cte, rubbery_cte, fig

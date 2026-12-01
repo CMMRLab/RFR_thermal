@@ -255,7 +255,7 @@ if __name__ == "__main__":
                 rep_temperature, rep_volume, wn_frequency, order, quadrant_mirror,
                 min_span, min_tg, max_tg, weighting, peak_index,
                 plot_orientation='', output_style='advanced')
-            tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume = rfr_out
+            tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume, temp, tg_kde = rfr_out
             tgs.append(tg[0])
             glassy_ctes.append(glassy_cte * 1e6)
             rubbery_ctes.append(rubbery_cte * 1e6)
@@ -360,39 +360,6 @@ if __name__ == "__main__":
     )
     ax1.yaxis.get_offset_text().set_fontsize(0.8*fs)
     
-    
-    # Plot ax2 data
-    #--------------
-    psd_color = 'tab:blue' #filter_color
-    mean_color = '#ff9d3aff'
-    wn_color = 'tab:green'
-    ax2.stem(wns, psd, linefmt=psd_color, basefmt=psd_color, markerfmt='o', label='$|X(f)|^2/N$')
-    ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
-    ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency\n * {:.4f}'.format(wn_frequency))
-    
-    ax2.set_xlabel('Normalized Frequencies (unitless)', fontsize=fs)
-    ax2.set_ylabel('Power Spectral Density', fontsize=fs)
-    ax2.legend(loc='upper right', bbox_to_anchor=(1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
-    ax2.tick_params(axis='both', which='major', labelsize=fs)
-    
-    plo = -wn_frequency
-    phi = min(1.0, 10*wn_frequency)
-    ax2.set_xlim((plo, phi)) # Comment/uncomment for xlimits
-    ax2.set_ylim((-1*mean_psd, 30*mean_psd)) # Comment/uncomment for xlimits
-    ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
-    
-    # Add legend to ax1
-    legend_entries = {}
-    handles, labels = ax1.get_legend_handles_labels()
-    for handle, label in zip(handles, labels):
-        if label and label not in legend_entries:
-            legend_entries[label] = handle
-    
-    ax1.legend(
-        handles=list(legend_entries.values()),
-        labels=list(legend_entries.keys()),
-        loc='upper right', bbox_to_anchor=(0.8, 1),
-        fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
     
     # Plot ax3 and ax4 data
     #----------------------
