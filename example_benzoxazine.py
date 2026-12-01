@@ -103,7 +103,7 @@ sections = '4-end' # earlier section are setting up the temperature ramp
 #   plot_orientation = 'long' # makes plot long vertically (good for papers)
 #   plot_orientation = 'wide' # makes plot wide vertically (good for presentations)
 plot_orientation = 'long'
-#plot_orientation = 'wide'
+plot_orientation = 'wide'
 
 
 ######################
@@ -689,4 +689,4 @@ if __name__ == "__main__":
     plt.show()
     basename = logfile[:logfile.rfind('.')]
     figname  = '{}_{}.jpeg'.format(basename, plot_orientation)
-    fig.savefig(figname, dpi=300)
+    fig.savefig(figname, dpi=600)

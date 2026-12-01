@@ -553,7 +553,7 @@ def compute_gaussian_kde(xdata, tgs, ic_increment, peak_index, weighting, slopes
             selected_tg, kernel_effective_width)
 
 # Full stand alone RFR-thermal implementation
-def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, min_tg, max_tg, weighting, peak_index, plot_orientation=''):
+def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, min_tg, max_tg, weighting, peak_index, plot_orientation='', output_style='standard'):
     #---------------------------------------------#
     # The filtering and FBF/BFB assume increasing #
     # xdata, so flip the lists if needed          #
@@ -719,8 +719,13 @@ def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, 
     glassy_cte  = (1/(3*vol_avg))*glassy_coeffs[1]
     rubbery_cte = (1/(3*vol_avg))*rubbery_coeffs[1]
     if not plot_orientation:
-        fig = None # set fig variable as a None return
-        return tg, glassy_cte, rubbery_cte, fig
+        if output_style == 'advanced':
+            return (tg, glassy_cte, rubbery_cte,
+                    glassy_bounds, glassy_volume,
+                    rubbery_bounds, rubbery_volume)
+        else:
+            fig = None # set fig variable as a None return
+            return tg, glassy_cte, rubbery_cte, fig
     
     
     #---------------------------------#
@@ -1024,4 +1029,7 @@ def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, 
             ax6.text(*label_rel_pos, '(f)', transform=ax6.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
 
     fig.tight_layout()
-    return tg, glassy_cte, rubbery_cte, fig
+    if output_style == 'advanced':
+        return (tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume)
+    else:
+        return tg, glassy_cte, rubbery_cte, fig

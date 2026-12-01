@@ -79,12 +79,12 @@ plt.rcParams.update({
 ###############
 # logfile to read in
 logfile = 'logfiles/heating1/iso/L10_rep_2_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
-logfile = 'logfiles/heating1/iso/L10_rep_3_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
-logfile = 'logfiles/heating1/aniso/L10_rep_1_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
+#logfile = 'logfiles/heating1/iso/L10_rep_3_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
+#logfile = 'logfiles/heating1/aniso/L10_rep_1_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
 
 # moved index
-logfile = 'logfiles/heating2/iso/L10_rep_1_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
-logfile = 'logfiles/heating2/iso/L10_rep_2_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
+#logfile = 'logfiles/heating2/iso/L10_rep_1_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
+#logfile = 'logfiles/heating2/iso/L10_rep_2_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
 #logfile = 'logfiles/heating2/iso/L10_rep_3_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
 
 #logfile = 'logfiles/cooling1/aniso/L10_rep_1_Tg_CTE_trate_75_temps_875-175K.log.lammps'
@@ -108,7 +108,7 @@ sections = '4-end' # earlier section are setting up the temperature ramp
 #   plot_orientation = 'long' # makes plot long vertically (good for papers)
 #   plot_orientation = 'wide' # makes plot wide vertically (good for presentations)
 plot_orientation = 'long'
-#plot_orientation = 'wide'
+plot_orientation = 'wide'
 
 
 ######################
@@ -694,4 +694,4 @@ if __name__ == "__main__":
     plt.show()
     basename = logfile[:logfile.rfind('.')]
     figname  = '{}_{}.jpeg'.format(basename, plot_orientation)
-    fig.savefig(figname, dpi=300)
+    fig.savefig(figname, dpi=600)
