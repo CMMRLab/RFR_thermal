@@ -266,7 +266,7 @@ if __name__ == "__main__":
         
     # Generate indexes to search (common across all files)
     indexes = [int(cutoff_index)]
-    lo = int(cutoff_index/5)
+    lo = int(cutoff_index/10)
     hi = int(10*cutoff_index)
     inc = 20
     print('cutoff_index = ', cutoff_index)
@@ -457,17 +457,6 @@ if __name__ == "__main__":
     mean_color = '#ff9d3aff'
     wn_color = 'tab:green'
     ax2.stem(wns, psd, linefmt=psd_color, basefmt=psd_color, markerfmt='o', label='$|X(f)|^2/N$')
-    
-    ax2.set_xlabel('Normalized Frequencies (unitless)', fontsize=fs)
-    ax2.set_ylabel('Power Spectral Density', fontsize=fs)
-    ax2.legend(loc='upper right', bbox_to_anchor=(1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
-    ax2.tick_params(axis='both', which='major', labelsize=fs)
-    
-    plo = -wn_frequency
-    phi = 1.1*max(wns[indexes])
-    ax2.set_xlim((plo, phi)) # Comment/uncomment for xlimits
-    ax2.set_ylim((-1*mean_psd, 30*mean_psd)) # Comment/uncomment for xlimits
-    ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
     for n, index in enumerate(indexes):
         wn_i  = wns[index]
         psd_i = psd[index]
@@ -487,6 +476,18 @@ if __name__ == "__main__":
     ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
     ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency\n * {:.4f}'.format(wn_frequency))
     
+    ax2.set_xlabel('Normalized Frequencies (unitless)', fontsize=fs)
+    ax2.set_ylabel('Power Spectral Density', fontsize=fs)
+    ax2.legend(loc='upper right', bbox_to_anchor=(1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
+    ax2.tick_params(axis='both', which='major', labelsize=fs)
+    
+    plo = -wn_frequency
+    phi = 1.1*max(wns[indexes])
+    ax2.set_xlim((plo, phi)) # Comment/uncomment for xlimits
+    ax2.set_ylim((-1*mean_psd, 30*mean_psd)) # Comment/uncomment for xlimits
+    ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
+    
+    # Add legend to ax1
     legend_entries = {}
     handles, labels = ax1.get_legend_handles_labels()
     for handle, label in zip(handles, labels):
@@ -604,6 +605,11 @@ if __name__ == "__main__":
     
     ax6.errorbar(wns[indexes], rubbery_cte_avg, yerr=rubbery_cte_std, color=rubbery_color, fmt='-^', lw=lw, ms=1.35*ms,
                  markeredgecolor='black', markeredgewidth=0.8, label='Rubbery CTE', **errorbar_style)
+    
+    # ax5.set_xscale('log')
+    # ax5.set_yscale('linear')
+    # ax6.set_xscale('log')
+    # ax6.set_yscale('linear')
     
     ax5.text(*label_rel_pos, '(e)', transform=ax5.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
     ax5.set_xlabel('Normalized Cutoff frequencies (unitless)', fontsize=fs)
