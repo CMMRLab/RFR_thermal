@@ -553,7 +553,8 @@ def compute_gaussian_kde(xdata, tgs, ic_increment, peak_index, weighting, slopes
             selected_tg, kernel_effective_width)
 
 # Full stand alone RFR-thermal implementation
-def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, min_tg, max_tg, weighting, peak_index, plot_orientation='', output_style='standard'):
+def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, min_tg, max_tg, weighting, peak_index, 
+                     ic_increment=None, tau=None, kernel_width=None, plot_orientation='', output_style='standard'):
     #---------------------------------------------#
     # The filtering and FBF/BFB assume increasing #
     # xdata, so flip the lists if needed          #
@@ -614,14 +615,15 @@ def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, 
     # Rubbery IC Backward-forward-backward checks #
     #---------------------------------------------#
     # Setup IC grid to search over
-    ic_increment = min_span/2 # couple ic_increment to min_span parameter
+    if ic_increment is None: 
+        ic_increment = min_span/2 # couple ic_increment to min_span parameter
     ic_start     = (max(glassy_bounds) // ic_increment + 1) * ic_increment  # round up on glassy upper, 1st will fail and be ignored
     ic_end       = max(temperature)
     ic_steps     = int( (ic_end - ic_start) // ic_increment + 1 )
     ic_list      = [float(ic_start + n*ic_increment) for n in range(ic_steps)]
     
     # Set some global parameters for the IC-search
-    tau = min_span/4
+    if tau is None: tau = min_span/4
     if min_tg is None: min_tg = -np.inf # possible restriction based on settings
     if max_tg is None: max_tg =  np.inf # possible restriction based on settings
     
@@ -680,7 +682,7 @@ def full_rfr_thermal(temperature, volume, wn, order, quadrant_mirror, min_span, 
     
     # Compute the KDE
     try:
-        outputs = compute_gaussian_kde(temperature, tgs, ic_increment, peak_index, weighting, slopes, widths, bound_weights, glassy_slope)
+        outputs = compute_gaussian_kde(temperature, tgs, ic_increment, peak_index, weighting, slopes, widths, bound_weights, glassy_slope, kernel_width=kernel_width)
         temp, tg_kde, xpeaks, ypeaks, peak_info, selected_tg, kernel_width = outputs
     except: # it is unlikely above will fail, but if it does set Tg at the center and warn the user
         temp, tg_kde, xpeaks, ypeaks, peak_info = None, None, None, None, None

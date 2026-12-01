@@ -253,6 +253,7 @@ if __name__ == "__main__":
             rfr_out = rfr.full_rfr_thermal(
                 rep_temperature, rep_volume, wn_frequency, order, quadrant_mirror,
                 min_span, min_tg, max_tg, weighting, peak_index,
+                ic_increment=None, tau=None, kernel_width=None,
                 plot_orientation='', output_style='advanced')
             tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume, temp, tg_kde = rfr_out
             tgs.append(tg[0])
