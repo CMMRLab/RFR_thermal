@@ -2,7 +2,7 @@
 """
 @author: Josh Kemppainen
 Revision 1.0
-November 3, 2026
+December 1, 2026
 Michigan Technological University
 1400 Townsend Dr.
 Houghton, MI 49931
@@ -265,10 +265,10 @@ if __name__ == "__main__":
         cutoff_index =  1
         
     # Generate indexes to search (common across all files)
-    indexes = [int(cutoff_index)]
     lo = int(cutoff_index/10)
     hi = int(10*cutoff_index)
     inc = 20
+    indexes = [ int(cutoff_index), int(cutoff_index + inc)]
     print('cutoff_index = ', cutoff_index)
     print('lo  = ', lo)
     print('hi  = ', hi)
@@ -453,7 +453,7 @@ if __name__ == "__main__":
     
     # Plot ax2 data
     #--------------
-    psd_color = 'tab:blue' #filter_color
+    psd_color = '#4A4A4A' #'tab:blue' #filter_color
     mean_color = '#ff9d3aff'
     wn_color = 'tab:green'
     ax2.stem(wns, psd, linefmt=psd_color, basefmt=psd_color, markerfmt='o', label='$|X(f)|^2/N$')
@@ -484,7 +484,7 @@ if __name__ == "__main__":
     plo = -wn_frequency
     phi = 1.1*max(wns[indexes])
     ax2.set_xlim((plo, phi)) # Comment/uncomment for xlimits
-    ax2.set_ylim((-1*mean_psd, 30*mean_psd)) # Comment/uncomment for xlimits
+    ax2.set_ylim((-0.25*mean_psd, 1.1*max(psd[indexes]))) # Comment/uncomment for xlimits
     ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
     
     # Add legend to ax1

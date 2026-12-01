@@ -2,7 +2,7 @@
 """
 @author: Josh Kemppainen
 Revision 1.0
-November 3, 2026
+December 1, 2026
 Michigan Technological University
 1400 Townsend Dr.
 Houghton, MI 49931
@@ -43,8 +43,6 @@ import modules.signals as signals
 import modules.rfr_thermal as rfr
 import matplotlib.pyplot as plt
 import numpy as np
-import difflib
-import os
 
 plt.rcParams.update({'figure.max_open_warning': 0}) # Will suppress warnings about number of figures
 
@@ -136,7 +134,7 @@ peak_index = 0
 # Minimum temperature span used when searching for candidate linear regions,
 # in the same units as the temperature data. The IC-grid increment is set to
 # half the current span by the RFR analysis.
-min_spans = [10, 20, 30, 40, 50, 60, 70, 80]
+min_spans = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 
 # Optional Tg limits, in the same units as the temperature data. Candidate Tg
 # values outside these inclusive limits are skipped. Use None to disable a
@@ -244,6 +242,7 @@ if __name__ == "__main__":
     filtered_volume, _ = signals.butter_lowpass_filter(
         temperature, volume, wn_frequency, order, quadrant_mirror)
 
+    kde_by_span = {}
     selected_fits = {}
     tg_avg, tg_std = [], []
     glassy_cte_avg, glassy_cte_std = [], []
@@ -260,6 +259,7 @@ if __name__ == "__main__":
             glassy_ctes.append(glassy_cte * 1e6)
             rubbery_ctes.append(rubbery_cte * 1e6)
             if rep == replicate:
+                kde_by_span[min_span] = (np.copy(temp), np.copy(tg_kde))
                 selected_fits[min_span] = (tg, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume)
 
         # Average results per minimum span
@@ -337,7 +337,7 @@ if __name__ == "__main__":
     color_mappable.set_array([])
     
     # Configure color bar
-    cbar = fig.colorbar(color_mappable, ax=ax4, ticks=color_positions, location='right', pad=0.03)
+    cbar = fig.colorbar(color_mappable, ax=ax2, ticks=color_positions, location='right', pad=0.03)
     cbar.ax.set_yticklabels( [str(value) for value in color_values ])
     cbar.ax.tick_params(labelsize=fs*0.9)
     cbar.set_label('Minimum span (K)', fontsize=fs)
@@ -350,6 +350,7 @@ if __name__ == "__main__":
     ax1.set_ylabel(ylabel, fontsize=fs)
     ax1.tick_params(axis='both', which='major', labelsize=fs)
     ax1.text(*label_rel_pos, '(a)', transform=ax1.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
+    ax1.legend(loc='upper left', bbox_to_anchor=(0.1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
 
     ax1.ticklabel_format(
     axis='y',
@@ -361,7 +362,17 @@ if __name__ == "__main__":
     ax1.yaxis.get_offset_text().set_fontsize(0.8*fs)
     
     
-    # Plot ax3 and ax4 data
+    # Plot one Tg density curve per minimum span for the selected replicate.
+    for min_span, color in zip(min_spans, colors):
+        temp, tg_kde = kde_by_span[min_span]
+        ax2.plot(temp, tg_kde, color=color, lw=lw, label=f'{min_span} K')
+
+    ax2.set_xlabel(xlabel, fontsize=fs)
+    ax2.set_ylabel(r'$T_g$ probability density (K$^{-1}$)', fontsize=fs)
+    ax2.tick_params(axis='both', which='major', labelsize=fs)
+    ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
+
+    # Plot KDE curves and corresponding fitted regions
     #----------------------
     alpha = 0.65
     for ax in (ax3, ax4):
@@ -387,8 +398,8 @@ if __name__ == "__main__":
         ax3.plot(rubbery_bound, rubbery_volume, marker='|', ls='--', ms=ms, lw=lw, color=rubbery_color, alpha=alpha, zorder=100/span, label='Rubbery region')
         ax4.plot(rubbery_bound, rubbery_volume, marker='|', ls='--', ms=ms, lw=lw, color=rubbery_color, alpha=alpha, zorder=100/span, label='Rubbery region')
     
-    ax4.set_xlim(200, 575)
-    ax4.set_ylim(1.92e5, 2.35e5)
+    ax4.set_xlim(225, 650)
+    ax4.set_ylim(1.92e5, 2.40e5)
     ax3.text(*label_rel_pos, '(c)', transform=ax3.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
     ax4.text(*label_rel_pos, '(d)', transform=ax4.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
     for ax in (ax3, ax4):
@@ -485,7 +496,7 @@ if __name__ == "__main__":
     
     # Save the figure
     plt.show()
-    figname  = 'sensitivity_min_span.jpeg'
+    figname  = 'sensitivity_min_span_ax2_kde.jpeg'
     fig.savefig(figname, bbox_inches='tight', facecolor='white', dpi=600)
     
     
