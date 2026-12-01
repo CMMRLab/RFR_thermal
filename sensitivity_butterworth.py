@@ -266,15 +266,18 @@ if __name__ == "__main__":
         
     # Generate indexes to search (common across all files)
     indexes = [int(cutoff_index)]
-    lo = int(cutoff_index/6)
+    lo = int(cutoff_index/5)
     hi = int(10*cutoff_index)
-    hi = int(3*cutoff_index)
     inc = 20
+    print('cutoff_index = ', cutoff_index)
+    print('lo  = ', lo)
+    print('hi  = ', hi)
+    print('inc = ', inc)
     for i in range(lo, hi, inc):
-        if int(cutoff_index + 2*i) > 0:
-            indexes.append( int(cutoff_index + 2*i) )
-        if int(cutoff_index - i) > 0:
-            indexes.append( int(cutoff_index - i) )
+        pos = int(cutoff_index + i*2)
+        neg = int(cutoff_index - i/2)
+        if pos > 0: indexes.append( pos )
+        if neg > 0: indexes.append( neg )
     indexes = sorted(indexes)
     print('len(indexes) = {}'.format(len(indexes)))
 
@@ -431,24 +434,13 @@ if __name__ == "__main__":
     
     
     # Plot ax1 data
-    #--------------
-    xlo = 160
-    xhi = 2000
-    
-    dy  = max(volume) - min(volume)
-    tol = 1/10
-    ylo = min(volume) - tol*dy
-    yhi = max(volume) + tol*dy
-    
+    #--------------    
     ax1.plot(temperature, volume, '.', ms=ms, color=raw_color, zorder=0.1/max(indexes), label='LAMMPS data')
     ax1.set_xlabel(xlabel, fontsize=fs)
     ax1.set_ylabel(ylabel, fontsize=fs)
     ax1.tick_params(axis='both', which='major', labelsize=fs)
     ax1.text(*label_rel_pos, '(a)', transform=ax1.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
-    # ax1.set_xlim((xlo, xhi))
-    # ax1.set_ylim((ylo, yhi))
-    #ax1.legend(loc='upper right', bbox_to_anchor=(1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
-    
+
     ax1.ticklabel_format(
     axis='y',
     style='sci',
@@ -465,20 +457,17 @@ if __name__ == "__main__":
     mean_color = '#ff9d3aff'
     wn_color = 'tab:green'
     ax2.stem(wns, psd, linefmt=psd_color, basefmt=psd_color, markerfmt='o', label='$|X(f)|^2/N$')
-    ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
-    ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency ({}$_c$)\n * {:.4f}'.format(r'$\omega$', wn_frequency))
     
     ax2.set_xlabel('Normalized Frequencies (unitless)', fontsize=fs)
     ax2.set_ylabel('Power Spectral Density', fontsize=fs)
     ax2.legend(loc='upper right', bbox_to_anchor=(1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
     ax2.tick_params(axis='both', which='major', labelsize=fs)
     
-    plo = -0.0013
+    plo = -wn_frequency
     phi = 1.1*max(wns[indexes])
     ax2.set_xlim((plo, phi)) # Comment/uncomment for xlimits
     ax2.set_ylim((-1*mean_psd, 30*mean_psd)) # Comment/uncomment for xlimits
     ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
-    
     for n, index in enumerate(indexes):
         wn_i  = wns[index]
         psd_i = psd[index]
@@ -493,7 +482,10 @@ if __name__ == "__main__":
         
         #ax1.plot(temperature, filtered_volume, '-', lw=lw/2, color=color, label=label)
         ax1.plot(temperature, filtered_volume, '-', lw=lw, color=color, zorder=1/index, label=label)
-        ax2.plot(wn_i, psd_i, 'o', ms=1.5*ms, color=color, mec='black', mew=1.2)
+        ax2.plot(wn_i, psd_i, 'o', ms=1.1*ms, color=color, mec='black', mew=1.2)
+        
+    ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
+    ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency\n * {:.4f}'.format(wn_frequency))
     
     legend_entries = {}
     handles, labels = ax1.get_legend_handles_labels()
@@ -605,7 +597,7 @@ if __name__ == "__main__":
     
     ax5.errorbar(wns[indexes], tg_avg, yerr=tg_std, color=tg_color, fmt='-p', lw=lw, ms=1.35*ms,
                  markeredgecolor='black', markeredgewidth=0.8, label='$T_g$', **errorbar_style)
-    ax5.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency')
+    ax5.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Average power cutoff frequency')
     
     ax6.errorbar(wns[indexes], glassy_cte_avg, yerr=glassy_cte_std, color=glassy_color, fmt='-v', lw=lw, ms=1.35*ms,
                  markeredgecolor='black', markeredgewidth=0.8, label='Glassy CTE', **errorbar_style)
