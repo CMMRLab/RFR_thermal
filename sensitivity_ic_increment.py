@@ -343,7 +343,7 @@ if __name__ == "__main__":
     cbar = fig.colorbar(color_mappable, ax=ax2, ticks=color_positions, location='right', pad=0.03)
     cbar.ax.set_yticklabels( [str(value) for value in color_values ])
     cbar.ax.tick_params(labelsize=fs*0.9)
-    cbar.set_label('IC increment (K)', fontsize=fs)
+    cbar.set_label('IC-grid increment (K)', fontsize=fs)
     
     # Plot ax1 data
     #--------------    
@@ -477,7 +477,7 @@ if __name__ == "__main__":
     # ax6.set_yscale('linear')
     
     ax5.text(*label_rel_pos, '(e)', transform=ax5.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
-    ax5.set_xlabel('IC increment (K)', fontsize=fs)
+    ax5.set_xlabel('IC-grid increment (K)', fontsize=fs)
     ax5.set_ylabel('$T_g$ (K)', fontsize=fs, color=tg_color)
     ax5.tick_params(axis='both', which='major', labelsize=fs)
     ax5.tick_params(axis='y', colors=tg_color)
