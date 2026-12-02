@@ -280,8 +280,9 @@ if __name__ == "__main__":
                 label = fr'$T_g$ = {pt[0]:.1f} K'
             ax.text(.97,.06,label,transform=ax.transAxes,ha='right',fontsize=0.8*fs,
                     bbox=dict(fc='white', ec='.84', boxstyle='round,pad=.24'))
-            ax.set_title(f'{method}  ·  {level:g}% noise', fontsize=fs)
-            ax.text(*label_rel_pos,f'({chr(97+i*n+j)})',transform=ax.transAxes,va='top',weight='bold')
+            panel_label = f'({chr(97+i*n+j)}) - {method} · {level:g}% noise'
+            ax.text(*label_rel_pos, panel_label, transform=ax.transAxes,
+                    ha='left', va='top', fontsize=fs, weight='bold')
             ax.set_xlabel('Temperature (K)')
             if j==0:
                 ax.set_ylabel(r'Volume ($\mathrm{\AA}^3$)')
@@ -317,7 +318,9 @@ if __name__ == "__main__":
         legend.append(Line2D([],[],ls='',marker=marker,mec='black',color=col,label=name))
     legend += [Line2D([],[],color='.25',ls=ls,lw=0.65*lw,label=name) for ls,name in
                [('--','Raw'),('-','Butterworth'),(':','Reference')]]
-    a.text(*label_rel_pos,f'({chr(97+2*n)})',transform=a.transAxes,va='top',weight='bold')
+    panel_label = f'({chr(97+2*n)}) - Thermal property summary'
+    a.text(*label_rel_pos, panel_label, transform=a.transAxes,
+           ha='left', va='top', fontsize=fs, weight='bold')
     b.legend(handles=legend,loc='lower center',bbox_to_anchor=(.5,1.005),ncol=6,fontsize=legend_fs_scale*fs)
     a.set(xlabel='Noise standard deviation (% of clean volume range)',ylabel=r'$T_g$ (K)')
     a.yaxis.label.set_color(colors[0])
