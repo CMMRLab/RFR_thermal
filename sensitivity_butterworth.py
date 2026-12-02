@@ -455,6 +455,8 @@ if __name__ == "__main__":
     mean_color = '#ff9d3aff'
     wn_color = 'tab:green'
     ax2.stem(wns, psd, linefmt=psd_color, basefmt=psd_color, markerfmt='o', label='$|X(f)|^2/N$')
+    ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
+    ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency\n * {:.4f}'.format(wn_frequency))
     for n, index in enumerate(indexes):
         wn_i  = wns[index]
         psd_i = psd[index]
@@ -470,9 +472,6 @@ if __name__ == "__main__":
         #ax1.plot(temperature, filtered_volume, '-', lw=lw/2, color=color, label=label)
         ax1.plot(temperature, filtered_volume, '-', lw=lw, color=color, zorder=1/index, label=label)
         ax2.plot(wn_i, psd_i, 'o', ms=1.1*ms, color=color, mec='black', mew=1.2)
-        
-    ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
-    ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency\n * {:.4f}'.format(wn_frequency))
     
     ax2.set_xlabel('Normalized Frequencies (unitless)', fontsize=fs)
     ax2.set_ylabel('Power Spectral Density', fontsize=fs)
