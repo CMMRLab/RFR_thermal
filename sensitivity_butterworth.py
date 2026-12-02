@@ -478,10 +478,10 @@ if __name__ == "__main__":
     ax2.legend(loc='upper right', bbox_to_anchor=(1, 1), fancybox=True, ncol=1, fontsize=legend_fs_scale*fs)
     ax2.tick_params(axis='both', which='major', labelsize=fs)
     
-    plo = -wn_frequency
+    plo = -1*wn_frequency
     phi = 1.1*max(wns[indexes])
     ax2.set_xlim((plo, phi)) # Comment/uncomment for xlimits
-    ax2.set_ylim((-0.25*mean_psd, 1.1*max(psd[indexes]))) # Comment/uncomment for xlimits
+    ax2.set_ylim((-1*mean_psd, 3*max(psd[indexes]))) # Comment/uncomment for xlimits
     ax2.text(*label_rel_pos, '(b)', transform=ax2.transAxes, fontsize=fs, fontweight='bold', va='top', ha='left')
     
     # Add legend to ax1
