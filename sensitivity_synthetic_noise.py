@@ -230,11 +230,11 @@ if __name__ == "__main__":
     # Plot the results #
     #------------------#
     # General plot settings
-    fs = 12                       # Base font size in points
+    fs = 13                      # Base font size in points
     ms = 8.0                      # Base marker size in points
     lw = 2.5                      # Base line width in points
     plot_dim = 4                  # Nominal subplot dimension in inches
-    legend_fs_scale = 0.85        # Legend font size relative to fs
+    legend_fs_scale = 0.95        # Legend font size relative to fs
     label_rel_pos = (0.02, 0.98)  # Panel label position in axes coordinates
 
     plt.rcParams.update({
