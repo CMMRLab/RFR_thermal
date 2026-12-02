@@ -32,6 +32,9 @@ Houghton, MI 49931
     *     command in the console:                                  *
     *        %matplotlib inline                                    *
     ****************************************************************
+    
+    DISCLAIMER: This code was partially written using ChatGPT (directed
+                by Josh Kemppainen)
 """
 ##############################
 # Import Necessary Libraries #
@@ -146,7 +149,7 @@ if __name__ == "__main__":
     # Read the synthetic temperature-volume curve
     #--------------------------------------------
     t, clean = np.loadtxt(logfile,skiprows=1,unpack=True)
-    clean = clean*2.5e4
+    clean = clean*2.5e5
     if t[0]>t[-1]:
         t,clean=t[::-1],clean[::-1]
     if not np.allclose(np.diff(t), t[1]-t[0]) or t[1]<=t[0]:
@@ -218,20 +221,20 @@ if __name__ == "__main__":
                 if rep==1 and level in example_levels:
                     examples[level,method] = raw,curve,fit
     prefix = f'synthetic_noise_butterworth_{backend}'
-    with open(prefix+'.csv','w',newline='') as f:
-        writer = csv.DictWriter(f,fieldnames=rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
+    # with open(prefix+'.csv','w',newline='') as f:
+    #     writer = csv.DictWriter(f,fieldnames=rows[0])
+    #     writer.writeheader()
+    #     writer.writerows(rows)
 
     #------------------#
     # Plot the results #
     #------------------#
     # General plot settings
-    fs = 10                       # Base font size in points
-    ms = 6.0                      # Base marker size in points
+    fs = 12                       # Base font size in points
+    ms = 8.0                      # Base marker size in points
     lw = 2.5                      # Base line width in points
     plot_dim = 4                  # Nominal subplot dimension in inches
-    legend_fs_scale = 0.65        # Legend font size relative to fs
+    legend_fs_scale = 0.85        # Legend font size relative to fs
     label_rel_pos = (0.02, 0.98)  # Panel label position in axes coordinates
 
     plt.rcParams.update({
@@ -316,12 +319,12 @@ if __name__ == "__main__":
                [('--','Raw'),('-','Butterworth'),(':','Reference')]]
     a.text(*label_rel_pos,f'({chr(97+2*n)})',transform=a.transAxes,va='top',weight='bold')
     b.legend(handles=legend,loc='lower center',bbox_to_anchor=(.5,1.005),ncol=6,fontsize=legend_fs_scale*fs)
-    a.set(xlabel='Noise SD (% of clean volume range)',ylabel=r'$T_g$ (K)')
+    a.set(xlabel='Noise standard deviation (% of clean volume range)',ylabel=r'$T_g$ (K)')
     a.yaxis.label.set_color(colors[0])
     a.tick_params(axis='y', colors=colors[0])
     b.set_ylabel(r'Linear CTE ($10^{-6}$ K$^{-1}$)')
 
     # Save the figure
-    fig.savefig(prefix+'.pdf')
-    fig.savefig(prefix+'.png',dpi=180)
+    #fig.savefig(prefix+'.pdf')
+    fig.savefig(prefix+'.jpeg',dpi=180)
     plt.show()
