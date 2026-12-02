@@ -320,25 +320,27 @@ if __name__ == "__main__":
             filtered_volume, qm_volume = signals.butter_lowpass_filter(temperature, volume, wn_test, order, quadrant_mirror)
             
             # Keep track of data for plotting
-            replicates[rep]['volume'] = volume
-            replicates[rep]['temperature'] = temperature
-            replicates[rep]['filtered_volumes'].append(filtered_volume)
-        
-            # Analyze the volume-temperature data
-            rfr_out = rfr.full_rfr_thermal(temperature, volume, wn_test, order, quadrant_mirror, 
-                                           min_span, min_tg, max_tg, weighting, peak_index,
-                                           plot_orientation='', output_style='advanced')
-        
-            tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume, temp, tg_kde = rfr_out
-            tgs.append(tg[0])
-            glassy_ctes.append(glassy_cte*1e6)
-            rubbery_ctes.append(rubbery_cte*1e6)
+            try:
+                replicates[rep]['volume'] = volume
+                replicates[rep]['temperature'] = temperature
+                replicates[rep]['filtered_volumes'].append(filtered_volume)
             
-            replicates[rep]['tgs'].append( tg )
-            replicates[rep]['glassy_bounds'].append( glassy_bounds )
-            replicates[rep]['glassy_volume'].append( glassy_volume )
-            replicates[rep]['rubbery_bounds'].append( rubbery_bounds )
-            replicates[rep]['rubbery_volume'].append( rubbery_volume )
+                # Analyze the volume-temperature data
+                rfr_out = rfr.full_rfr_thermal(temperature, volume, wn_test, order, quadrant_mirror, 
+                                               min_span, min_tg, max_tg, weighting, peak_index,
+                                               plot_orientation='', output_style='advanced')
+            
+                tg, glassy_cte, rubbery_cte, glassy_bounds, glassy_volume, rubbery_bounds, rubbery_volume, temp, tg_kde = rfr_out
+                tgs.append(tg[0])
+                glassy_ctes.append(glassy_cte*1e6)
+                rubbery_ctes.append(rubbery_cte*1e6)
+                
+                replicates[rep]['tgs'].append( tg )
+                replicates[rep]['glassy_bounds'].append( glassy_bounds )
+                replicates[rep]['glassy_volume'].append( glassy_volume )
+                replicates[rep]['rubbery_bounds'].append( rubbery_bounds )
+                replicates[rep]['rubbery_volume'].append( rubbery_volume )
+            except: pass
             
         # Average results per index
         tgs          = np.array(tgs)
