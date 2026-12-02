@@ -604,14 +604,14 @@ if __name__ == "__main__":
     errorbar_style = dict(capsize=3, elinewidth=1.5, capthick=1.25)
     
     ax5.errorbar(wns[indexes], tg_avg, yerr=tg_std, color=tg_color, fmt='-p', lw=lw, ms=1.35*ms,
-                 markeredgecolor='black', markeredgewidth=0.8, label='Average: $T_g$', **errorbar_style)
+                 markeredgecolor='black', markeredgewidth=0.8, label='$T_g$', **errorbar_style)
     ax5.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Average power cutoff frequency')
     
     ax6.errorbar(wns[indexes], glassy_cte_avg, yerr=glassy_cte_std, color=glassy_color, fmt='-v', lw=lw, ms=1.35*ms,
-                 markeredgecolor='black', markeredgewidth=0.8, label='Average: Glassy CTE', **errorbar_style)
+                 markeredgecolor='black', markeredgewidth=0.8, label='Glassy CTE', **errorbar_style)
     
     ax6.errorbar(wns[indexes], rubbery_cte_avg, yerr=rubbery_cte_std, color=rubbery_color, fmt='-^', lw=lw, ms=1.35*ms,
-                 markeredgecolor='black', markeredgewidth=0.8, label='Average: Rubbery CTE', **errorbar_style)
+                 markeredgecolor='black', markeredgewidth=0.8, label='Rubbery CTE', **errorbar_style)
     
     # ax5.set_xscale('log')
     # ax5.set_yscale('linear')
