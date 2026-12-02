@@ -38,13 +38,12 @@ Houghton, MI 49931
 ##############################
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.cm import ScalarMappable
+from matplotlib.lines import Line2D
 import modules.read_log as read_log
 import modules.signals as signals
 import modules.rfr_thermal as rfr
 import matplotlib.pyplot as plt
 import numpy as np
-import difflib
-import os
 
 plt.rcParams.update({'figure.max_open_warning': 0}) # Will suppress warnings about number of figures
 
@@ -83,16 +82,9 @@ plt.rcParams.update({
 # Data Inputs #
 ###############
 # logfiles to read in using wildcard matching. See second logfole variable
-# for how to set wildcars.
-logfile = 'logfiles/heating1/aniso/PBZ_rep_*_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
-logfile = 'logfiles/heating1/iso/EPON_862_rep_3_Tg_CTE_hrate_75_temps_175-875K.log.lammps'
-
 reps     = [1, 2, 3, 4, 5]
 logfiles = ['logfiles/heating1/iso/EPON_862_rep_{}_Tg_CTE_hrate_75_temps_175-875K.log.lammps'.format(rep) for rep in reps]
 
-
-# Name for curated results (.csv for tg and CTEs and .pdf for all plots)
-array_file = 'full_auto_rfr_thermal'
 
 
 # Set the sections of the logfile to get data from. Sections are counted
@@ -291,6 +283,8 @@ if __name__ == "__main__":
                        'glassy_volume':   [],
                        'rubbery_bounds':  [],
                        'rubbery_volume':  [],
+                       'glassy_ctes':     [],
+                       'rubbery_ctes':    [],
                        'tgs': []
                        } for rep in reps}
     tg_avg, tg_std = [], []
@@ -336,6 +330,8 @@ if __name__ == "__main__":
                 rubbery_ctes.append(rubbery_cte*1e6)
                 
                 replicates[rep]['tgs'].append( tg )
+                replicates[rep]['glassy_ctes'].append( glassy_cte*1e6 )
+                replicates[rep]['rubbery_ctes'].append( rubbery_cte*1e6 )
                 replicates[rep]['glassy_bounds'].append( glassy_bounds )
                 replicates[rep]['glassy_volume'].append( glassy_volume )
                 replicates[rep]['rubbery_bounds'].append( rubbery_bounds )
@@ -594,19 +590,28 @@ if __name__ == "__main__":
     
     # Plot ax5 and ax6 data
     #----------------------
+    # rep_alpha = 0.2
+    # rep_lw    = 2
+    # for n, rep in enumerate(replicates):
+    #     data = replicates[rep]
+    #     rep_alpha += n/len(replicates)*0.05
+    #     ax5.plot(wns[indexes], data['tgs'],          lw=rep_lw, color=tg_color,      alpha=rep_alpha)#, label='Replicate: $T_g$')
+    #     ax6.plot(wns[indexes], data['glassy_ctes'],  lw=rep_lw, color=glassy_color,  alpha=rep_alpha)#, label='Replicate: Glassy CTE')
+    #     ax6.plot(wns[indexes], data['rubbery_ctes'], lw=rep_lw, color=rubbery_color, alpha=rep_alpha)#, label='Replicate: Rubbery CTE')
+    
     # Error bars show the sample standard deviation across available runs at each rate.
     # A rate with only one result has an undefined standard deviation, so its error bar is omitted.
     errorbar_style = dict(capsize=3, elinewidth=1.5, capthick=1.25)
     
     ax5.errorbar(wns[indexes], tg_avg, yerr=tg_std, color=tg_color, fmt='-p', lw=lw, ms=1.35*ms,
-                 markeredgecolor='black', markeredgewidth=0.8, label='$T_g$', **errorbar_style)
+                 markeredgecolor='black', markeredgewidth=0.8, label='Average: $T_g$', **errorbar_style)
     ax5.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Average power cutoff frequency')
     
     ax6.errorbar(wns[indexes], glassy_cte_avg, yerr=glassy_cte_std, color=glassy_color, fmt='-v', lw=lw, ms=1.35*ms,
-                 markeredgecolor='black', markeredgewidth=0.8, label='Glassy CTE', **errorbar_style)
+                 markeredgecolor='black', markeredgewidth=0.8, label='Average: Glassy CTE', **errorbar_style)
     
     ax6.errorbar(wns[indexes], rubbery_cte_avg, yerr=rubbery_cte_std, color=rubbery_color, fmt='-^', lw=lw, ms=1.35*ms,
-                 markeredgecolor='black', markeredgewidth=0.8, label='Rubbery CTE', **errorbar_style)
+                 markeredgecolor='black', markeredgewidth=0.8, label='Average: Rubbery CTE', **errorbar_style)
     
     # ax5.set_xscale('log')
     # ax5.set_yscale('linear')
@@ -618,11 +623,33 @@ if __name__ == "__main__":
     ax5.set_ylabel('$T_g$ (K)', fontsize=fs, color=tg_color)
     ax5.tick_params(axis='both', which='major', labelsize=fs)
     ax5.tick_params(axis='y', colors=tg_color)
+    ax5.set_ylim(335, 475)
     ax5.set_ylim(345, 455)
     
     ax6.set_ylabel('CTE ($10^{-6}$ K$^{-1}$)', fontsize=fs)    
     ax6.tick_params(axis='y', labelsize=fs)
+    ax6.set_ylim(45, 300)
     ax6.set_ylim(45, 255)
+    
+    # Keep the first handle for each label across both axes.
+    # unique_handles = {}
+    # for ax in (ax5, ax6):
+    #     handles, labels = ax.get_legend_handles_labels()
+    #     for handle, label in zip(handles, labels):
+    #         unique_handles.setdefault(label, handle)
+            
+    # # Add one gray line to represent all replicate curves.
+    # unique_handles['Replicate data'] = Line2D([], [], color='gray', linestyle='-', lw=rep_lw)
+    
+    # # Sort labels alphabetically, ignoring capitalization.
+    # sorted_labels = sorted(unique_handles, key=str.casefold)
+    
+    # ax6.legend(
+    #     handles=[unique_handles[label] for label in sorted_labels],
+    #     labels=sorted_labels,
+    #     loc='upper center', bbox_to_anchor=(0.5, 1.0),
+    #     ncol=3, fontsize=legend_fs_scale*fs, frameon=True,
+    # )
     
     # Combine both lower-axis legends into one centered legend.
     handles5, labels5 = ax5.get_legend_handles_labels()
@@ -630,7 +657,7 @@ if __name__ == "__main__":
     ax6.legend(handles5 + handles6, labels5 + labels6,
                loc='upper center', bbox_to_anchor=(0.5, 1.0),
                ncol=4, fontsize=legend_fs_scale*fs, frameon=True)
-        
+            
 
             
     
