@@ -86,6 +86,7 @@ example_levels = [0, 1, 4]                 # percent of clean peak-to-peak volum
 noise_levels = [0, .25, .5, 1, 2, 3, 4]
 n_replicates = 30
 seed = 20261202
+seed = 12345678
 
 ######################
 # RFR-thermal inputs #
