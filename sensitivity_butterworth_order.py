@@ -346,10 +346,11 @@ if __name__ == "__main__":
         if order in filtered_volumes:
             ax1.plot(temperature, filtered_volumes[order], '-', lw=lw, color=color,
                      zorder=1/order, label='Filtered curve')
-    ax2.plot(wn_frequency, psd[cutoff_index], 'o', ms=ms, color=wn_color, mec='black')
+
 
     ax2.axhline(mean_psd, color=mean_color, ls='--', lw=2, label='Average power\n * {:.2f}'.format(mean_psd))
     ax2.axvline(wn_frequency, color=mean_color, ls='--', lw=2, label='Cutoff frequency\n * {:.4f}'.format(wn_frequency))
+    ax2.plot(wn_frequency, psd[cutoff_index], 'o', ms=ms, color=wn_color, mec='black')
     
     ax2.set_xlabel('Normalized Frequencies (unitless)', fontsize=fs)
     ax2.set_ylabel('Power Spectral Density', fontsize=fs)
