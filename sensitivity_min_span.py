@@ -497,7 +497,7 @@ if __name__ == "__main__":
     
     # Save the figure
     plt.show()
-    figname  = 'sensitivity_min_span_ax2_kde.jpeg'
+    figname  = 'sensitivity_min_span.jpeg'
     fig.savefig(figname, bbox_inches='tight', facecolor='white', dpi=600)
     
     
